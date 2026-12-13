@@ -1,16 +1,27 @@
-## Hi there 👋
+### Docs that compile: documentation fixes for Solana developer tools
 
-<!--
-**Mursha3/Mursha3** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+We check SDK documentation the way a new user meets it: every code example in your README goes through `tsc --strict` against the version people actually install. Where the docs and the code disagree, you get a PR that fixes it, with the command and its output in the description.
 
-Here are some ideas to get you started:
+Small team, supported by AI. Docs only: no changes to your SDK code, and this is not a security audit.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+#### Recent work
+
+| Project | PR | What was wrong | Status |
+|---|---|---|---|
+| Streamflow (`@streamflow/stream`) | [js-sdk#379](https://github.com/streamflow-finance/js-sdk/pull/379) | README still described the pre-v10 API. Code blocks checked against 13.5.0: **27 type errors → 0**. Oracle endpoint path corrected. | ![state](https://img.shields.io/github/pulls/detail/state/streamflow-finance/js-sdk/379) |
+| Solana Foundation, Mosaic | [mosaic#152](https://github.com/solana-foundation/mosaic/pull/152) | SDK example passed the options object into the `freezeAuthority` slot. CLI reference was missing pause control, `token-acl freeze`, `--acl-mode` and the `--raw-tx` flags. | ![state](https://img.shields.io/github/pulls/detail/state/solana-foundation/mosaic/152) |
+| Anza, kit-plugins | [kit-plugins#558](https://github.com/anza-xyz/kit-plugins/pull/558) | SSR example in the wallet plugin README did not type-check (plugin order). All 6 READMEs checked; this was the only real error. | ![state](https://img.shields.io/github/pulls/detail/state/anza-xyz/kit-plugins/558) |
+| Whisk | [whisk#202](https://github.com/usewhisk/whisk/pull/202) | README out of sync with the code (closes #169). | ![state](https://img.shields.io/github/pulls/detail/state/usewhisk/whisk/202) |
+| gill | [gill#360](https://github.com/gillsdk/gill/pull/360) | Missing explanation of Web Crypto types when `tsconfig` `lib` omits DOM. | ![state](https://img.shields.io/github/pulls/detail/state/gillsdk/gill/360) |
+
+#### Working together
+
+| Package | What you get | Price |
+|---|---|---|
+| **Docs Review** | A prioritised list of errors and gaps (file, line, suggested fix), pass/fail for every code example on your SDK version, and 3 of the fixes as PRs. 5 working days. | **150 USDC, paid after delivery** |
+| Quickstart + API reference | A quickstart that runs from an empty folder, plus reference entries with tested examples, as PRs in your repo. | from 400 USDC |
+| Docs maintenance | Docs and changelog updated within 3 working days of each release. | from 300 USDC / month |
+
+Payment in USDC on Solana, by a Solana Pay invoice.
+
+**Contact:** [open an issue in this repo](https://github.com/Mursha3/Mursha3/issues/new?title=Docs%20review%20request&body=Repo%3A%20%0ASDK%20version%3A%20%0AWhat%20worries%20you%20most%20in%20the%20docs%3A%20) with your repo and SDK version.
