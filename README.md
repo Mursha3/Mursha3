@@ -2,13 +2,15 @@
 
 We check SDK documentation the way a new user meets it: every code example in your README goes through `tsc --strict` against the version people actually install. Where the docs and the code disagree, you get a PR that fixes it, with the command and its output in the description.
 
-Small team, supported by AI. Docs only: no changes to your SDK code, and this is not a security audit.
+Small team, supported by AI. Docs first: we touch SDK code only when an example cannot compile without it, and then only types. This is not a security audit.
 
 #### Recent work
 
 | Project | PR | What was wrong | Status |
 |---|---|---|---|
 | Streamflow (`@streamflow/stream`) | [js-sdk#379](https://github.com/streamflow-finance/js-sdk/pull/379) | README still described the pre-v10 API. Code blocks checked against 13.5.0: **27 type errors → 0**. Oracle endpoint path corrected. | ![state](https://img.shields.io/github/pulls/detail/state/streamflow-finance/js-sdk/379) |
+| Helius (`helius-sdk`) | [helius-sdk#430](https://github.com/helius-labs/helius-sdk/pull/430) | All 95 files in `examples/` compiled against the SDK: **4 failed → 0**. Staking helpers returned `serializedTx` as a plain `string`, so it could not go into `simulateTransaction`; type-only fix plus a missing required `page`. | ![state](https://img.shields.io/github/pulls/detail/state/helius-labs/helius-sdk/430) |
+| Raydium (`raydium-sdk-v2`) | [raydium-sdk-V2#241](https://github.com/raydium-io/raydium-sdk-V2/pull/241) | README imported from the old V1 package, so the first example did not run. **4 type errors → 0** on 0.2.88-alpha; stale source links fixed. | ![state](https://img.shields.io/github/pulls/detail/state/raydium-io/raydium-sdk-V2/241) |
 | Solana Foundation, Mosaic | [mosaic#152](https://github.com/solana-foundation/mosaic/pull/152) | SDK example passed the options object into the `freezeAuthority` slot. CLI reference was missing pause control, `token-acl freeze`, `--acl-mode` and the `--raw-tx` flags. | ![state](https://img.shields.io/github/pulls/detail/state/solana-foundation/mosaic/152) |
 | Anza, kit-plugins | [kit-plugins#558](https://github.com/anza-xyz/kit-plugins/pull/558) | SSR example in the wallet plugin README did not type-check (plugin order). All 6 READMEs checked; this was the only real error. | ![state](https://img.shields.io/github/pulls/detail/state/anza-xyz/kit-plugins/558) |
 | Whisk | [whisk#202](https://github.com/usewhisk/whisk/pull/202) | README out of sync with the code (closes #169). | ![state](https://img.shields.io/github/pulls/detail/state/usewhisk/whisk/202) |
