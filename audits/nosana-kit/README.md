@@ -3,7 +3,7 @@
 Free, public docs check of the `@nosana/kit` README (`packages/kit/README.md` in [nosana-ci/nosana-kit](https://github.com/nosana-ci/nosana-kit)).
 The GitHub repo is a read-only mirror with issues off, so the fix is published here instead of as a pull request.
 
-- Checked: 2026-12-14, `@nosana/kit` 3.0.1. The README in 3.0.2 (released the same morning) and on `main` (45c324f) is byte-for-byte the same.
+- Checked: 2026-12-14, `@nosana/kit` 3.0.1, then re-run on 3.0.2 (released the same morning) with the same results. The README in 3.0.2 and on `main` (45c324f) is byte-for-byte the same.
 - Method: every TypeScript block of the README compiled with `tsc --strict` against the published package; the authorization examples also run in Node with a throwaway wallet (local signing only, no network, nothing sent).
 - Result: 10 compiler errors in the README examples, 3 examples that throw at runtime. All fixed in the patch below.
 
@@ -45,7 +45,7 @@ The GitHub repo is a read-only mirror with issues off, so the fix is published h
 ## Reproduce
 
 ```bash
-npm i @nosana/kit@3.0.1
+npm i @nosana/kit@3.0.2
 node probe.mjs
 ```
 
