@@ -1,0 +1,42 @@
+
+2. CLMM swapDirection: raw-buy-pt-exact-out, raw-trade-pt-exact-out, raw-trade-pt, raw-sell-pt-exact-out
+  docs  swapDirection: { buyPt: {} }             1840420f00000000000001e0c810000000000001666666666666ee3f
+  docs  swapDirection: { sellPt: {} }            1840420f00000000000001e0c810000000000001666666666666ee3f
+  SwapDirection.PtToSy (sell PT)                 1840420f00000000000001e0c810000000000001666666666666ee3f
+  SwapDirection.SyToPt (buy PT)                  1840420f00000000000101e0c810000000000001666666666666ee3f
+
+3. Order book offerType: raw-market-offer, raw-wrapper-market-offer
+  docs  offerType: { buyYt: {} }                 030000000000001e4040420f0000000000a0bb0d00000000000000
+  OfferType.SellYt                               030000000000001e4040420f0000000000a0bb0d00000000000000
+  OfferType.BuyYt                                030000000000001e4040420f0000000000a0bb0d00000000000100
+
+4. Order book options: raw-post-offer, raw-wrapper-post-offer
+  docs  options: { fillOrKill: [false] }         throws SolanaError: Invalid discriminated union variant. Expected one of [FillOrKill], got undefined.
+  offerOptions("FillOrKill", [false])            01000000000000154040420f0000000000000080510100000000
+
+5. Order book offerIdx: raw-post-offer, raw-wrapper-post-offer
+  docs  offerIdx omitted                         01000000000000154040420f000000000000008051010000000100000000
+  offerIdx: null (SDK class default)             01000000000000154040420f0000000000000080510100000000
+
+6. Field name: raw-wrapper-market-offer
+  docs  redeemSyOrDepositYtAccountsUntil: 5      08000000000000204020a1070000000000107a07000000000001000200
+  IDL   redeemSyOrDepsoitYtAccountsUntil: 5      08000000000000204020a1070000000000107a07000000000001000205
+
+7. CLMM raw call shape: all 20 CLMM raw instruction pages (raw-buy-pt shown)
+  docs  createBuyPtInstruction({ ...accounts, ...args }) throws TypeError: Cannot read properties of undefined (reading 'minPtAmount')
+  createBuyPtInstruction(accounts, args)         0e00e9a4350000000000ca9a3b0000000001cdccccccccccf03f05
+
+8. instructionsSysvar: raw-add-liquidity, raw-deposit-liquidity, raw-wrapper-provide-liquidity(-base, -classic)
+  docs  accounts without instructionsSysvar      throws TypeError: Cannot read properties of undefined (reading 'toString')
+  instructionsSysvar: SYSVAR_INSTRUCTIONS_PUBKEY transaction compiles
+
+9. Tick keys: raw-add-liquidity
+  docs  tick keys omitted                        1900ca9a3b000000000065cd1d0000000001000000000100000000
+  lower/upperTickKeyOptional: null               1900ca9a3b000000000065cd1d000000000000
+
+10. withdrawYtAccountsUntil: raw-wrapper-sell-yt
+  docs  withdrawYtAccountsUntil omitted          1140420f0000000000f07e0e00000000000300
+  withdrawYtAccountsUntil: 3                     1140420f0000000000f07e0e00000000000303
+
+11. getClock: developer-orderbook/sdk-quickstart, typescript/read-functions/get-quote
+  typeof connection.getClock                     undefined
