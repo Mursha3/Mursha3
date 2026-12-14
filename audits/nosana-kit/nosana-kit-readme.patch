@@ -1,0 +1,228 @@
+--- a/packages/kit/README.md	2026-12-14 09:36:54.380984900 +0100
++++ b/packages/kit/README.md	2026-12-14 09:36:54.417951000 +0100
+@@ -73,7 +73,7 @@
+ ### Configuration Options
+ 
+ ```typescript
+-import { createNosanaClient, NosanaNetwork, LogLevel } from '@nosana/kit';
++import { createNosanaClient, NosanaNetwork } from '@nosana/kit';
+ 
+ const client = createNosanaClient(NosanaNetwork.MAINNET, {
+   solana: {
+@@ -92,7 +92,7 @@
+   api: {
+     apiKey: 'your-api-key', // Optional: API key for authentication
+   },
+-  logLevel: LogLevel.DEBUG,
++  logLevel: 'debug',
+   wallet: myWallet, // Optional: Set wallet during initialization (must be a Wallet type)
+ });
+ ```
+@@ -1005,7 +1005,7 @@
+ pinFile(filePath: string): Promise<string>
+ 
+ // Retrieve data from IPFS
+-retrieve(hash: string | Uint8Array): Promise<any>
++retrieve<T>(hash: string | number[]): Promise<T>
+ ```
+ 
+ ### Examples
+@@ -1024,8 +1024,10 @@
+ const fileCid = await client.ipfs.pinFile('/path/to/file.txt');
+ 
+ // Retrieve job results from IPFS
+-const results = await client.ipfs.retrieve(job.ipfsResult);
+-console.log('Job results:', results);
++if (job.ipfsResult) {
++  const results = await client.ipfs.retrieve(job.ipfsResult);
++  console.log('Job results:', results);
++}
+ ```
+ 
+ ### Utility Functions
+@@ -1116,7 +1118,7 @@
+ // API is immediately available
+ if (client.api) {
+   // Use the API
+-  const jobs = await client.api.jobs.list();
++  const jobs = await client.api.jobs.getAll();
+ }
+ 
+ // Using wallet-based auth
+@@ -1125,7 +1127,7 @@
+ 
+ // API is now available
+ if (client.api) {
+-  const credits = await client.api.credits.get();
++  const credits = await client.api.credits.balance();
+ }
+ 
+ // API updates reactively when wallet changes
+@@ -1196,26 +1198,25 @@
+ ### Methods
+ 
+ ```typescript
+-// Generate a signed message (requires wallet)
+-generate(message: string | Uint8Array, options?: GenerateOptions): Promise<string>
++// Sign a message (requires wallet). Returns `<message>:<base58 signature>`.
++generate(message: string, options?: Partial<GenerateOptions>): Promise<string>
+ 
+-// Validate a signed message
++// Check that a string from generate() was signed by the wallet at `address` (base58)
+ validate(
+-  message: string | Uint8Array,
+-  signature: string | Uint8Array,
+-  publicKey?: string | Uint8Array
+-): Promise<boolean>
+-
+-// Generate signed HTTP headers (requires wallet)
+-generateHeaders(
+-  method: string,
+-  path: string,
+-  body?: string | Uint8Array,
+-  options?: GenerateHeaderOptions
+-): Promise<Headers>
+-
+-// Validate HTTP headers
+-validateHeaders(headers: Headers | Record<string, string>): Promise<boolean>
++  validationString: string,
++  address: string,
++  options?: Partial<ValidateOptions>
++): boolean
++
++// Put a signed message in an `Authorization` header (requires wallet)
++generateHeaders(message: string, options?: Partial<GenerateHeaderOptions>): Promise<Headers>
++
++// Check the `Authorization` header of an incoming Node.js request
++validateHeaders(
++  headers: IncomingHttpHeaders,
++  address: string,
++  options?: Partial<Pick<GenerateHeaderOptions, 'key'>> & Partial<ValidateOptions>
++): boolean
+ ```
+ 
+ ### Examples
+@@ -1228,26 +1229,23 @@
+ const signedMessage = await client.authorization.generate('Hello, Nosana!');
+ console.log('Signed message:', signedMessage);
+ 
+-// Validate a signed message
+-const isValid = await client.authorization.validate('Hello, Nosana!', signedMessage);
++// Validate a signed message against the signer's address
++const isValid = client.authorization.validate(signedMessage, myWallet.address);
+ console.log('Message is valid:', isValid);
+ 
+-// Generate signed HTTP headers for API requests
+-const headers = await client.authorization.generateHeaders(
+-  'POST',
+-  '/api/jobs',
+-  JSON.stringify({ data: 'example' })
+-);
++// Generate signed HTTP headers for your own service
++// (`client.api` signs its own requests to the Nosana API)
++const headers = await client.authorization.generateHeaders('Hello, Nosana!');
+ 
+ // Use headers in HTTP request
+-fetch('https://api.nosana.com/api/jobs', {
++fetch('https://your-service.example.com/endpoint', {
+   method: 'POST',
+   headers: headers,
+   body: JSON.stringify({ data: 'example' }),
+ });
+ 
+-// Validate incoming HTTP headers
+-const isValidRequest = await client.authorization.validateHeaders(requestHeaders);
++// Validate incoming HTTP headers (Node.js request headers) against the expected signer
++const isValidRequest = client.authorization.validateHeaders(requestHeaders, signerAddress);
+ if (!isValidRequest) {
+   throw new Error('Invalid authorization');
+ }
+@@ -1302,9 +1300,8 @@
+ );
+ 
+ if (claimStatus) {
+-  console.log('Claimed:', claimStatus.claimed);
+-  console.log('Amount Unlocked:', claimStatus.amountUnlocked);
+-  console.log('Amount Locked:', claimStatus.amountLocked);
++  console.log('Unlocked:', claimStatus.unlockedAmount, 'claimed:', claimStatus.unlockedAmountClaimed);
++  console.log('Locked:', claimStatus.lockedAmount, 'withdrawn:', claimStatus.lockedAmountWithdrawn);
+ } else {
+   console.log('No claim status found');
+ }
+@@ -1383,9 +1380,11 @@
+   address: Address;
+   distributor: Address;
+   claimant: Address;
+-  claimed: boolean;
+-  amountUnlocked: number;
+-  amountLocked: number;
++  unlockedAmount: number | bigint;
++  unlockedAmountClaimed: number | bigint;
++  lockedAmount: number | bigint;
++  lockedAmountWithdrawn: number | bigint;
++  closable: boolean;
+ }
+ 
+ enum ClaimTarget {
+@@ -1654,8 +1653,9 @@
+ 
+ ```typescript
+ class NosanaError extends Error {
+-  code: string;
+-  details?: any;
++  readonly code: string;
++  readonly details?: unknown;
++  readonly txSignature?: string;
+ }
+ ```
+ 
+@@ -1672,6 +1672,7 @@
+   NO_WALLET = 'NO_WALLET',
+   FILE_ERROR = 'FILE_ERROR',
+   WALLET_CONVERSION_ERROR = 'WALLET_CONVERSION_ERROR',
++  AUTH_ERROR = 'AUTH_ERROR',
+   STAKING_DISABLED = 'STAKING_DISABLED',
+ }
+ ```
+@@ -1712,23 +1713,17 @@
+ ### Log Levels
+ 
+ ```typescript
+-enum LogLevel {
+-  DEBUG = 'debug',
+-  INFO = 'info',
+-  WARN = 'warn',
+-  ERROR = 'error',
+-  NONE = 'none',
+-}
++type LogLevel = 'none' | 'fatal' | 'error' | 'warn' | 'info' | 'debug' | 'trace';
+ ```
+ 
+ ### Configuration
+ 
+ ```typescript
+-import { createNosanaClient, LogLevel } from '@nosana/kit';
++import { createNosanaClient, NosanaNetwork } from '@nosana/kit';
+ 
+ // Set log level during initialization
+ const client = createNosanaClient(NosanaNetwork.MAINNET, {
+-  logLevel: LogLevel.DEBUG,
++  logLevel: 'debug',
+ });
+ 
+ // Access logger directly
+@@ -1829,10 +1824,10 @@
+ 
+ Core dependencies:
+ 
+-- `@solana/kit` 5.0.0 - Solana web3 library
+-- `@solana-program/token` 0.8.0 - Token program utilities
+-- `@solana-program/system` 0.10.0 - System program utilities
+-- `@solana-program/compute-budget` 0.11.0 - Compute budget utilities
++- `@solana/kit` 8.3.0 - Solana web3 library
++- `@solana-program/token` 0.16.1 - Token program utilities
++- `@solana-program/system` 0.14.1 - System program utilities
++- `@solana-program/compute-budget` 0.18.1 - Compute budget utilities
+ - `bs58` 6.0.0 - Base58 encoding
+ 
+ ## License
