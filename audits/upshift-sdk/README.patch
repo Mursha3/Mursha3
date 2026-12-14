@@ -1,0 +1,71 @@
+--- a/README.md
++++ b/README.md
+@@ -33,7 +33,10 @@
+   providers: {
+     1: 'https://eth-mainnet.g.alchemy.com/v2/YOUR_KEY',
+     42161: 'https://arb-mainnet.g.alchemy.com/v2/YOUR_KEY',
+-    -1: 'https://api.mainnet-beta.solana.com', // Solana
++  },
++  solana: {
++    rpcUrl: 'https://api.mainnet-beta.solana.com',
++    network: 'mainnet-beta',
+   },
+   keys: {
+     upshift: 'YOUR_API_KEY', // Optional: vault reads, allocations and vault-linked sub-account reads work without it
+@@ -233,7 +236,7 @@
+ | Method | Description |
+ | --- | --- |
+ | `getUserPoints(userAddress)` | Points balance for a wallet |
+-| `registerUserForPoints({ wallet, referral? })` | Register a wallet for the points program |
++| `registerUserForPoints(userAddress, referrerAddress, chainId, signature, nonce, expiry)` | Register a wallet for the points program (signed by the wallet) |
+ | `fetchPointsLeaderboard(params?)` | Points leaderboard |
+ 
+ ### Write Operations (top-level)
+@@ -263,7 +266,7 @@
+ | Method | Description |
+ | --- | --- |
+ | `getSubaccountHealthFactor(address)` | Health factor for a sub-account |
+-| `getSubaccountLoans(address)` | Active loans for a sub-account |
++| `getSubaccountLoans(address, side, active)` | Loans for a sub-account (`side`: `'BOTH'`, `'LENDER'` or `'BORROWER'`) |
+ | `getSubaccountCefiPositions(address)` | CeFi positions |
+ | `getSubaccountOtcPositions(address)` | OTC positions |
+ | `getSubaccountSummary(address)` | Aggregated sub-account summary |
+@@ -292,7 +295,7 @@
+ | `approve(options)` | Generic ERC-20 approve |
+ | `vaultDeposit(options)` | Deposit assets into a vault |
+ | `vaultRequestRedeem(options)` | Request a withdrawal/redemption |
+-| `vaultRedeem(signer, options)` | Claim an available redemption |
++| `vaultRedeem(options)` | Claim an available redemption |
+ | `depositNative(options)` | Deposit native tokens (ETH, etc.) |
+ | `swapAndDeposit(options)` | Swap and deposit in one call |
+ | `depositViaSwapRouter(options)` | Deposit via the swap router |
+@@ -321,8 +324,8 @@
+ | `getToken(mintAddress)` | SPL token info |
+ | `getTokenSymbol(mintAddress)` | Token symbol |
+ | `fetchUserTokenBalance(publicKey, mint)` | User SPL token balance |
+-| `fetchUserShareBalance(publicKey, vault)` | User share balance |
+-| `fetchUserShareBalanceRaw(publicKey, vault)` | Raw share balance (bigint) |
++| `fetchUserShareBalance(publicKey, shareMint)` | User share balance |
++| `fetchUserShareBalanceRaw(publicKey, shareMint)` | Raw share balance (bigint) |
+ 
+ ### Stellar Adapter (`sdk.stellar`)
+ 
+@@ -331,8 +334,8 @@
+ | `vaultDeposit(options)` | Deposit into a Stellar vault |
+ | `vaultRedeem(options)` | Redeem from a Stellar vault |
+ | `submitTransaction(signedXdr)` | Submit a signed XDR transaction |
+-| `getUserPosition(options)` | User position in a Stellar vault |
+-| `convertToShares(options)` | Convert an asset amount to shares |
++| `getUserPosition(vaultAddress, walletAddress)` | User position in a Stellar vault |
++| `convertToShares(vaultAddress, rawAmount)` | Convert an asset amount to shares |
+ 
+ ### Sui Adapter (`sdk.sui`)
+ 
+@@ -408,6 +411,6 @@
+ 
+ ## Support
+ 
+-- **Issues**: [GitHub Issues](https://github.com/upshift-protocol/upshift-sdk/issues)
++- **Email**: [support@upshift.finance](mailto:support@upshift.finance)
+ - **Documentation**: [https://docs.upshift.finance/sdk](https://docs.upshift.finance/sdk)
+ - **Example App**: [integrate.upshift.finance](https://integrate.upshift.finance/)
