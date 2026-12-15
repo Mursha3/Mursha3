@@ -34,10 +34,10 @@ Small team, supported by AI. Docs first: we touch SDK code only when an example 
 
 | Package | What you get | Price |
 |---|---|---|
-| **Docs Review** | A prioritised list of errors and gaps (file, line, suggested fix), pass/fail for every code example on your SDK version, and 3 of the fixes as PRs. 5 working days. | **150 USDC, paid after delivery** |
-| Quickstart + API reference | A quickstart that runs from an empty folder, plus reference entries with tested examples, as PRs in your repo. | from 400 USDC |
-| Docs maintenance | Docs and changelog updated within 3 working days of each release. | from 300 USDC / month |
+| **Docs Review** | A prioritised list of errors and gaps (file, line, suggested fix), pass/fail for every code example on your SDK version, and 3 of the fixes as PRs. 5 working days. | **$150, paid after delivery** |
+| Quickstart + API reference | A quickstart that runs from an empty folder, plus reference entries with tested examples, as PRs in your repo. | from $400 |
+| Docs maintenance | Docs and changelog updated within 3 working days of each release. | from $300 / month |
 
-Payment in USDC on Solana, by a Solana Pay invoice.
+Pay by card (Stripe payment link, in USD) or in USDC on Solana (Solana Pay invoice). Same price either way.
 
 **Contact:** [open an issue in this repo](https://github.com/Mursha3/Mursha3/issues/new?title=Docs%20review%20request&body=Repo%3A%20%0ASDK%20version%3A%20%0AWhat%20worries%20you%20most%20in%20the%20docs%3A%20) with your repo and SDK version.
