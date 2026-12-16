@@ -1,10 +1,20 @@
-### Docs that compile: documentation fixes for Solana developer tools
+### Docs that compile: documentation checks and fixes for developer tools
 
-We check SDK documentation the way a new user meets it: every code example in your README goes through `tsc --strict` against the version people actually install. Where the docs and the code disagree, you get a PR that fixes it, with the command and its output in the description.
+We check SDK documentation the way a new user meets it: every code example in your docs goes through `tsc --strict` against the version people actually install. Where the docs and the code disagree, you get a PR that fixes it, with the command and its output in the description.
 
 Small team, supported by AI. Docs first: we touch SDK code only when an example cannot compile without it, and then only types. This is not a security audit.
 
-#### Recent work
+#### Recent work: SDK, API and AI tools
+
+| Project | Report | What was wrong | Status |
+|---|---|---|---|
+| Unkey (`@unkey/api`) | Sent by e-mail on 15 Dec 2026. Pages: [listing keys](https://www.unkey.com/docs/api-management/keyspaces/listing-keys), [deleting keys](https://www.unkey.com/docs/api-management/keys/enable-disable-delete) | Checked against 3.0.2. Two pages read `data` and `pagination` straight from `apis.listKeys()`, which now returns a page iterator, so the code threw `TypeError: data is not iterable`. On the second page that was the loop that deletes all keys of a user, so no key was deleted. | **Fixed** by the Unkey team; both live pages checked on 16 Dec 2026 |
+| LangWatch (`langwatch`) | [langwatch#10618](https://github.com/langwatch/langwatch/issues/10618) | Checked against 3.1.0. The docs promised automatic input and output capture that the SDK did not do, the span filter example filtered nothing, three pages imported names that do not exist, and two had code that does not run. | **In progress:** the LangWatch team is fixing the SDK and the docs in [#10625](https://github.com/langwatch/langwatch/pull/10625) and [#10640](https://github.com/langwatch/langwatch/pull/10640) |
+| Rivet (`rivetkit`) | [rivet#6093](https://github.com/rivet-dev/rivet/pull/6093) | We gave a coding agent the TypeScript quickstart and an empty folder. It stopped at step 4: the client uses top-level `await`, but no step makes the project an ES module. Same result on clean machines: [public run](https://github.com/Mursha3/docs-checks/actions/runs/49565094405). | ![state](https://img.shields.io/github/pulls/detail/state/rivet-dev/rivet/6093) |
+
+Also open: [Liveblocks](https://github.com/liveblocks/liveblocks/pull/3867), [PowerSync](https://github.com/powersync-ja/powersync-docs/pull/848), [Blaxel](https://github.com/blaxel-ai/docs/pull/934), [Scalekit](https://github.com/scalekit-inc/scalekit-sdk-node/issues/271).
+
+#### Recent work: Solana
 
 | Project | PR | What was wrong | Status |
 |---|---|---|---|
@@ -34,7 +44,8 @@ Small team, supported by AI. Docs first: we touch SDK code only when an example 
 
 | Package | What you get | Price |
 |---|---|---|
-| **Docs Review** | A prioritised list of errors and gaps (file, line, suggested fix), pass/fail for every code example on your SDK version, and 3 of the fixes as PRs. 5 working days. | **$150, paid after delivery** |
+| **Docs + Agent Check** (SDK, API and AI tools) | Up to 400 code examples type-checked and up to 40 of them run on your current version, plus the log of a coding agent following your quickstart from an empty folder. A prioritised error list and 3 of the fixes as PRs. 5 working days. If we find nothing new that matters, you pay nothing. | **$250, paid after delivery** |
+| **Docs Review** (Solana teams) | A prioritised list of errors and gaps (file, line, suggested fix), pass/fail for every code example on your SDK version, and 3 of the fixes as PRs. 5 working days. | **$150, paid after delivery** |
 | Quickstart + API reference | A quickstart that runs from an empty folder, plus reference entries with tested examples, as PRs in your repo. | from $400 |
 | Docs maintenance | Docs and changelog updated within 3 working days of each release. | from $300 / month |
 
