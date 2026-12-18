@@ -31,6 +31,8 @@ Pay by card in USD, or in USDC on Solana. The price is the same.
 
 ### Start here
 
-**[Open an issue](https://github.com/Mursha3/Mursha3/issues/new?title=Docs%20review%20request&body=Repo%3A%20%0ASDK%20version%3A%20%0AWhat%20worries%20you%20most%20in%20the%20docs%3A%20)** with your repo and SDK version.
+**[Check your docs for free](https://github.com/Mursha3/docs-checks/issues/new?template=docs-check.yml).** Paste a link and get the list of TypeScript and JavaScript examples that do not match your latest npm release, usually within 5 minutes. Here is [a sample answer](https://github.com/Mursha3/docs-checks/issues/1). You can also run it yourself: `npx github:Mursha3/docs-checks <docs link>`.
+
+**[Open an issue](https://github.com/Mursha3/Mursha3/issues/new?title=Docs%20review%20request&body=Repo%3A%20%0ASDK%20version%3A%20%0AWhat%20worries%20you%20most%20in%20the%20docs%3A%20)** with your repo and SDK version if you want us to do the work.
 
 <sub>Small team, supported by AI. We change SDK code only when an example cannot compile without it, and then only types. This is not a security audit.</sub>
