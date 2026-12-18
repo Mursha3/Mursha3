@@ -9,13 +9,14 @@ Every example goes through `tsc --strict` against the version of your SDK that p
 | Project | What was broken | Where it stands |
 |---|---|---|
 | **Codama** | Two README examples failed on 2.0, found by checking all 235 code blocks in 18 packages | **Merged:** [codama#1309](https://github.com/codama-idl/codama/pull/1309) |
+| **Vapi** | 24 TypeScript and Python examples failed, or sent the request to an `undefined` id, with version 3.0.0 of the server SDKs | **Merged:** [docs#1576](https://github.com/VapiAI/docs/pull/1576) |
 | **Unkey** | The example that deletes all keys of a user threw an error, so no key was deleted | **Fixed** by the Unkey team on the [live page](https://www.unkey.com/docs/api-management/keys/enable-disable-delete) |
 | **LangWatch** | The docs promised automatic input and output capture, but the SDK did not do it | **Fixed** by the LangWatch team in the SDK and the docs: [langwatch#10625](https://github.com/langwatch/langwatch/pull/10625) |
 | **AssemblyAI** | The setting that picks the US or EU region for streaming was ignored, so the SDK connected to the default host without an error | **Fixed** by the AssemblyAI team within a day: [assemblyai-node-sdk#263](https://github.com/AssemblyAI/assemblyai-node-sdk/pull/263) |
 | **Exponent** | "Buy" examples built sell instructions, and 22 more threw before building anything | Reported with [corrected code](https://github.com/Mursha3/Mursha3/tree/main/audits/exponent-sdk): [exponent-core#11](https://github.com/exponent-finance/exponent-core/issues/11) |
 | **Rivet** | A coding agent that followed the quickstart got stuck at step 4 | Fix proposed: [rivet#6093](https://github.com/rivet-dev/rivet/pull/6093), with a [public run](https://github.com/Mursha3/docs-checks/actions/runs/49565094405) |
 
-That is 6 of 29 projects so far. **[See all of them](WORK.md)**, with the cause and the state of each one.
+That is 7 of 32 projects so far. **[See all of them](WORK.md)**, with the cause and the state of each one.
 
 ### What you can order
 
