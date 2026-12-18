@@ -1,6 +1,6 @@
 # Work
 
-Every project we have reported a problem to or fixed, with the cause and the current state. 32 projects, all since 13 December 2026. "Type errors" means errors from `tsc --strict` on the examples, before and after the fix.
+Every project we have reported a problem to or fixed, with the cause and the current state. 35 projects, all since 13 December 2026. "Type errors" means errors from `tsc --strict` on the examples, before and after the fix.
 
 [Back to the overview](README.md)
 
@@ -19,6 +19,9 @@ Every project we have reported a problem to or fixed, with the cause and the cur
 | Scalekit (`@scalekit-sdk/node`) | [scalekit-sdk-node#271](https://github.com/scalekit-inc/scalekit-sdk-node/issues/271) | Checked against 2.24.0. The session refresh example throws, and the docs call domain and machine-to-machine methods that the SDK does not have. | ![state](https://img.shields.io/github/issues/detail/state/scalekit-inc/scalekit-sdk-node/271) |
 | Dub (`dub`) | [docs#593](https://github.com/dubinc/docs/pull/593) | Checked against 0.75.1 for Node.js and 0.40.1 for Python. 16 Python examples failed. Of 5 Node.js examples, 3 raised a validation error and 2 sent the wrong request, for example link analytics without the link filter. After the fix all 21 send the expected request. Checked with a stub, not the live API. | ![state](https://img.shields.io/github/pulls/detail/state/dubinc/docs/593) |
 | Novu (`@novu/react-native`) | [novu#13819](https://github.com/novuhq/novu/issues/13819) | Checked against 3.22.0. Four React Native hook pages describe an older API, so most of their examples throw, show nothing, or do not compile. Checked in jsdom with a local mock of the API, not on a real device. | ![state](https://img.shields.io/github/issues/detail/state/novuhq/novu/13819) |
+| Turso (`@tursodatabase/sync`, `@tursodatabase/api`) | [turso-docs#434](https://github.com/tursodatabase/turso-docs/pull/434), [turso-docs#435](https://github.com/tursodatabase/turso-docs/pull/435) | Checked against 0.8.4 and 2.0.6. The sync examples in the agent databases guide use the wrong package and options that do not exist, so `connect()` throws. In the Platform API reference, 5 Node.js examples call methods that the client does not have, and 4 send the wrong request. The sync examples ran against a local Turso server and the API examples against a mock, not Turso Cloud. | ![state](https://img.shields.io/github/pulls/detail/state/tursodatabase/turso-docs/434) ![state](https://img.shields.io/github/pulls/detail/state/tursodatabase/turso-docs/435) |
+| Langfuse (`@langfuse/client`, `@langfuse/tracing`) | [langfuse-docs#4906](https://github.com/langfuse/langfuse-docs/pull/4906) | Checked against 6.2.0. `langfuse.dataset.create()` does not exist, the example for a dataset in a folder encodes the name twice and gets a 404 for its items, and the active trace example never runs its callback. Checked with a local mock, not Langfuse Cloud. | ![state](https://img.shields.io/github/pulls/detail/state/langfuse/langfuse-docs/4906) |
+| Upstash (`@upstash/workflow`, `upstash-workflow`) | [docs#1105](https://github.com/upstash/docs/pull/1105) | Checked against 1.6.0 for TypeScript and 2.0.1 for Python. The `context.call` page reads `headers`, but the field is `header`: `undefined` in TypeScript, an `AttributeError` in Python. Two more pages create the client without `new`, which throws. Checked with a local mock, not the live service. | ![state](https://img.shields.io/github/pulls/detail/state/upstash/docs/1105) |
 
 ## Solana
 

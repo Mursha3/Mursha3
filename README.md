@@ -16,7 +16,7 @@ Every example goes through `tsc --strict` against the version of your SDK that p
 | **Exponent** | "Buy" examples built sell instructions, and 22 more threw before building anything | Reported with [corrected code](https://github.com/Mursha3/Mursha3/tree/main/audits/exponent-sdk): [exponent-core#11](https://github.com/exponent-finance/exponent-core/issues/11) |
 | **Rivet** | A coding agent that followed the quickstart got stuck at step 4 | Fix proposed: [rivet#6093](https://github.com/rivet-dev/rivet/pull/6093), with a [public run](https://github.com/Mursha3/docs-checks/actions/runs/49565094405) |
 
-That is 7 of 32 projects so far. **[See all of them](WORK.md)**, with the cause and the state of each one.
+That is 7 of 35 projects so far. **[See all of them](WORK.md)**, with the cause and the state of each one.
 
 ### What you can order
 
