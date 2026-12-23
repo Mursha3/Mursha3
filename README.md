@@ -12,13 +12,14 @@ Every example goes through `tsc --strict` against the version of your SDK that p
 | **Vapi** | 24 TypeScript and Python examples failed, or sent the request to an `undefined` id, with version 3.0.0 of the server SDKs | **Merged:** [docs#1576](https://github.com/VapiAI/docs/pull/1576) |
 | **Helius** | 4 of the 95 example files in the Solana SDK did not compile, 3 of them for staking | **Merged:** [helius-sdk#430](https://github.com/helius-labs/helius-sdk/pull/430) |
 | **Novu** | Examples on ten docs pages described an older API, and the React Native ones crashed or showed nothing | **Merged** by the Novu team with our commits: [novu#13824](https://github.com/novuhq/novu/pull/13824) |
+| **Dub** | 16 Python examples failed, and 5 Node.js examples raised an error or sent the wrong request, for example link analytics without the link filter | **Merged:** [docs#593](https://github.com/dubinc/docs/pull/593) |
 | **Unkey** | The example that deletes all keys of a user threw an error, so no key was deleted | **Fixed** by the Unkey team on the [live page](https://www.unkey.com/docs/api-management/keys/enable-disable-delete) |
 | **LangWatch** | The docs promised automatic input and output capture, but the SDK did not do it | **Fixed** by the LangWatch team in the SDK and the docs: [langwatch#10625](https://github.com/langwatch/langwatch/pull/10625) |
 | **AssemblyAI** | The setting that picks the US or EU region for streaming was ignored, so the SDK connected to the default host without an error | **Fixed** by the AssemblyAI team within a day: [assemblyai-node-sdk#263](https://github.com/AssemblyAI/assemblyai-node-sdk/pull/263) |
 | **Exponent** | "Buy" examples built sell instructions, and 22 more threw before building anything | Reported with [corrected code](https://github.com/Mursha3/Mursha3/tree/main/audits/exponent-sdk): [exponent-core#11](https://github.com/exponent-finance/exponent-core/issues/11) |
 | **Rivet** | A coding agent that followed the quickstart got stuck at step 4 | Fix proposed: [rivet#6093](https://github.com/rivet-dev/rivet/pull/6093), with a [public run](https://github.com/Mursha3/docs-checks/actions/runs/49565094405) |
 
-That is 9 of 35 projects so far. **[See all of them](WORK.md)**, with the cause and the state of each one.
+These are 10 of the 35 projects so far: 8 are fixed and 2 are still open. **[See all of them](WORK.md)**, with the cause and the state of each one.
 
 ### What you can order
 
